@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador de Média Semestral</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #f4f4f4;
+        }
+        h1 { text-align: center; color: #333; }
+        fieldset {
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            padding: 15px;
+            background: #fff;
+        }
+        legend { font-weight: bold; padding: 0 8px; }
+        label { display: block; margin: 8px 0 4px; }
+        input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #007BFF;
+            color: #fff;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover { background: #0056b3; }
+        #resultado {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff;
+            text-align: center;
+            font-size: 18px;
+        }
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Simulador de média semestral</h1>
+
+    <form onsubmit="calcular(event)">
+        <fieldset>
+            <legend>Nota N1</legend>
+            <label>Atividade 1:</label>
+            <input type="number" id="a1" step="0.1" min="0" max="10" required>
+            <label>Prova 1:</label>
+            <input type="number" id="p1" step="0.1" min="0" max="10" required>
+        </fieldset>
+
+        <fieldset>
+            <legend>Nota N2</legend>
+            <label>Prova Integrada:</label>
+            <input type="number" id="pi" step="0.1" min="0" max="10" required>
+        </fieldset>
+
+        <fieldset>
+            <legend>Nota N3</legend>
+            <label>Atividade 2:</label>
+            <input type="number" id="a2" step="0.1" min="0" max="10" required>
+            <label>Prova 2:</label>
+            <input type="number" id="p2" step="0.1" min="0" max="10" required>
+        </fieldset>
+
+        <button type="submit">Calcular</button>
+    </form>
+
+    <div id="resultado"></div>
+
+    <footer>Desenvolvido por Eduardo G. D. Pozzato</footer>
+
+    <script>
+        function calcular(e) {
+            e.preventDefault();
+
+            const a1 = parseFloat(document.getElementById('a1').value);
+            const p1 = parseFloat(document.getElementById('p1').value);
+            const pi = parseFloat(document.getElementById('pi').value);
+            const a2 = parseFloat(document.getElementById('a2').value);
+            const p2 = parseFloat(document.getElementById('p2').value);
+
+            const notas = [a1, p1, pi, a2, p2];
+            const valido = notas.every(n => !isNaN(n) && n >= 0 && n <= 10);
+
+            if (!valido) {
+                document.getElementById('resultado').innerHTML =
+                    'Preencha todos os campos com valores entre 0 e 10.';
+                return;
+            }
+
+            const n1 = (a1 + p1) / 2;
+            const n3 = (a2 + p2) / 2;
+            const media = (n1 + pi + n3) / 3;
+            const status = media >= 7 ? 'Aprovado' : media >= 6 ? 'Recuperação' : 'Reprovado';
+
+            document.getElementById('resultado').innerHTML =
+                'Média Semestral: ' + media.toFixed(2) + '<br>Situação: ' + status;
+        }
+    </script>
+</body>
+</html>
